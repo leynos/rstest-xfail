@@ -292,12 +292,15 @@ The PR target at implementation was `origin/refresh-spelling-policy-20261104` at
 On 2026-11-30 the prerequisite was found to have landed on `main` by another
 route: the `typos.toml` blob at the prerequisite head is identical to the blob
 on `origin/main`, while prerequisite PR #155 remains an open draft. The PR was
-therefore retargeted to `origin/main` and the eight own commits were replayed
-onto `46aed874d61967dbda63cb82324290bb92055e51`, with recovery refs under
-`refs/recovery/20261130-retarget/`. The replay was clean apart from expected
-absorption of `main`'s newer context, plus one link repair: ADR 0003 now
-references ADR 0002 at its migrated `docs/adrs/adr-0002-...` path. No lockfile
-was changed.
+therefore retargeted to `origin/main` and its own commits were replayed, first
+onto `46aed874d61967dbda63cb82324290bb92055e51` and then, after `main`
+advanced, onto the live base `f4887d78885c618bd4e7728bba332658e6c752d0`.
+Recovery refs under `refs/recovery/20261130-retarget/` retain both targets and
+old heads. Both replays were clean apart from expected absorption of `main`'s
+newer context, plus one link repair: ADR 0003 now references ADR 0002 at its
+migrated `docs/adrs/adr-0002-...` path. The second replay also moves the
+validated toolchain to the base's `nightly-2026-11-30` pin. No lockfile was
+changed.
 
 The original inspected baseline was `09f41344ffde8d5bb870215bb95f051a6e2323a0`;
 the old target added only the generated spelling-policy prerequisite. The
@@ -634,3 +637,8 @@ had landed there by another route. Replayed the eight own commits onto
 migrated `docs/adrs/` path, and refreshed this plan's conformance basis and
 revision history for the new base. Policy scope, decisions, and evidence are
 unchanged.
+
+2026-11-30: `main` advanced again (toolchain pin to `nightly-2026-11-30` plus
+dependency and workflow bumps), so the branch was replayed once more onto
+`f4887d7` to validate the exact combined revision. The replay was clean and the
+gate suite was re-run under the new toolchain.
