@@ -257,4 +257,4 @@ adoption path without making silence the default.
 - [Terms of reference](../terms-of-reference.md) §§6, 9.
 - [Technical design](../xfail-design.md) §§6-7, 11-14.
 - [Roadmap](../roadmap.md) task 1.1.2.
-- [ADR 0002: Cargo workspace and crate boundaries](../adr-002-cargo-workspace-and-crate-boundaries.md).
+- [ADR 0002: Cargo workspace and crate boundaries](adr-0002-cargo-workspace-and-crate-boundaries.md).

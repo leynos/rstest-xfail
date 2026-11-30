@@ -118,15 +118,16 @@ has since adopted `docs/adrs/adr-nnnn-title-slug.md` and
 `docs/rfcs/rfc-nnnn-title-slug.md`; the spelling-policy target has not. The
 style guide itself remains `docs/documentation-style-guide.md` on both.
 
-At EP-M1 the target's style guide still documents the older
-`docs/adr-NNN-short-description.md` convention, so the branch now contains both
-`docs/adr-001...`, `docs/adr-002...` and the new `docs/adrs/adr-0003...`
-record. Inbound links to ADR 002 use
-`../adr-002-cargo-workspace-and-crate-boundaries.md`, which resolves at this
-target; the documentation migration will re-point them. `mdtablefix` reflowed
-the wide option and verification tables, which is expected formatting rather
-than a content change. The eight-gate run spent most of its wall-clock queued
-for compile admission but reported no faults.
+At EP-M1 the then-current target's style guide still documented the older
+`docs/adr-NNN-short-description.md` convention, so the branch briefly carried
+both `docs/adr-001...`, `docs/adr-002...` and the new `docs/adrs/adr-0003...`
+record. On 2026-11-30 the branch was replayed onto `main`, where the
+documentation migration has landed; ADR 0001 and ADR 0002 now live under
+`docs/adrs/`, and ADR 0003's inbound link to ADR 0002 was re-pointed
+accordingly. `mdtablefix` reflowed the wide option and verification tables,
+which is expected formatting rather than a content change. The eight-gate run
+spent most of its wall-clock queued for compile admission but reported no
+faults.
 
 `mapsplice` 0.1.0 could not make the EP-M2 roadmap edit. `replace` and `delete`
 failed with `dangling_dependency` even on a minimal three-task roadmap, and
@@ -176,6 +177,12 @@ checkbox. This is a tool defect to report, not a roadmap-content change.
   1.1.3, later tasks, and every `Requires` reference are unchanged. No
   tolerance trigger applies: scope, policy, and public interfaces are
   unaffected.
+- 2026-11-30: retarget the PR to `main` and replay its eight own commits onto
+  `46aed87`, because the prerequisite's `typos.toml` content is already present
+  on `main` and prerequisite PR #155 remains a draft. This is the
+  post-prerequisite-landing retarget the plan anticipated, not a speculative
+  change of destination. ADR numbering remains free at 0003, and the migrated
+  ADR paths are wired into every changed document.
 
 ## Outcomes & retrospective
 
@@ -271,34 +278,38 @@ implementation is available for this task to test or prove.
 `docs/terms-of-reference.md` §§6–9 establishes strict defaults and asks whether
 non-strict ships. `docs/xfail-design.md` §§6–7 proposes policy vocabulary and
 syntax, §11 describes reporting, §12 verification, and §14 leaves the release
-choice open. `docs/adr-002-cargo-workspace-and-crate-boundaries.md` establishes
-ownership and explicitly defers strictness to this task.
+choice open. `docs/adrs/adr-0002-cargo-workspace-and-crate-boundaries.md`
+establishes ownership and explicitly defers strictness to this task.
 
 ## Conformance basis
 
-The current PR target, fetched on 2026-11-25, is
-`origin/refresh-spelling-policy-20261104` at
-`0a423825c79490e3d0c568c3160e70b26f9917dc`. This is also the exclusive replay
-boundary: the sole child commit before this refresh was
-`30c8ad71cb0dc92296d87f676dd168e978c35c6c`, containing only this plan and its
-index entry. Recovery refs under `refs/recovery/20261125-xpass/` retain
-`old-head`, `old-base`, and `target`. The explicit rebase onto this target
-reported that the branch was already up to date. No lockfile was changed.
+The PR target at implementation was `origin/refresh-spelling-policy-20261104` at
+`0a423825c79490e3d0c568c3160e70b26f9917dc`, with exclusive replay boundary
+`30c8ad71cb0dc92296d87f676dd168e978c35c6c`. Recovery refs under
+`refs/recovery/20261125-xpass/` retain that `old-head`, `old-base`, and
+`target`.
+
+On 2026-11-30 the prerequisite was found to have landed on `main` by another
+route: the `typos.toml` blob at the prerequisite head is identical to the blob
+on `origin/main`, while prerequisite PR #155 remains an open draft. The PR was
+therefore retargeted to `origin/main` and the eight own commits were replayed
+onto `46aed874d61967dbda63cb82324290bb92055e51`, with recovery refs under
+`refs/recovery/20261130-retarget/`. The replay was clean apart from expected
+absorption of `main`'s newer context, plus one link repair: ADR 0003 now
+references ADR 0002 at its migrated `docs/adrs/adr-0002-...` path. No lockfile
+was changed.
 
 The original inspected baseline was `09f41344ffde8d5bb870215bb95f051a6e2323a0`;
-the target adds only the generated spelling-policy prerequisite. The design
-remains Draft v0.1, last substantive revision 2026-06-07. Previous gate results
-remain historical; validate the updated plan afresh before committing it.
+the old target added only the generated spelling-policy prerequisite. The
+design remains Draft v0.1, last substantive revision 2026-06-07. Previous gate
+results remain historical; validate the updated plan afresh before committing
+it.
 
-For the requested naming refresh, the separately fetched `origin/main` at
-`1ff6d06524e5b9bc3cea7e7cf73fa88efe82d4e8` supplies the revised style-guide
-conventions. Its ADR 002 is
-`docs/adrs/adr-0002-cargo-workspace-and-crate-boundaries.md`; the PR target
-still has `docs/adr-002-cargo-workspace-and-crate-boundaries.md`. Resolve the
-existing record through `docs/contents.md` at implementation time and use
-`docs/adrs/adr-0003-strict-xpass-default-and-non-strict-policy.md` for the
-proposed new record, subject to number availability. This observation does not
-claim that `main` was integrated or change the PR's target.
+The naming refresh landed with the documentation migration: `main` now uses
+`docs/adrs/adr-nnnn-title-slug.md`, ADR 0001 and ADR 0002 live under
+`docs/adrs/`, and this plan's new record is
+`docs/adrs/adr-0003-strict-xpass-default-and-non-strict-policy.md`. Every
+inbound link resolves at the retargeted base.
 
 - C1: roadmap 1.1.2 and terms-of-reference §9 require a v1 yes/no decision and
   CI consequence. EP-M1 discharges this with accepted ADR text (evidence E1).
@@ -616,3 +627,10 @@ plan.
 sequence passed again on the final documentation set, and this plan is
 COMPLETE. Recorded the `mapsplice` 0.1.0 failure and the equivalent minimal
 checkbox edit, which changed no other roadmap content.
+
+2026-11-30: retargeted to `main` after confirming the prerequisite's content
+had landed there by another route. Replayed the eight own commits onto
+`46aed87` with a clean result, re-pointed ADR 0003's ADR 0002 link to the
+migrated `docs/adrs/` path, and refreshed this plan's conformance basis and
+revision history for the new base. Policy scope, decisions, and evidence are
+unchanged.
