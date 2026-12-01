@@ -22,14 +22,14 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Rust
-        uses: leynos/shared-actions/.github/actions/setup-rust@a108423efa7fb83565089449f2647d34286a48a4
+        uses: leynos/shared-actions/.github/actions/setup-rust@46fdc6895e463f3b4eb6f015cdb983ba4b4e705f
         with:
           install-mold: 'true'
           install-clang-lld: 'true'
       - name: Install mdtablefix
         # `make check-fmt` runs `mdtablefix --check --git`; 0.6.0 is the
         # first release with `--check` and `--git`.
-        uses: leynos/shared-actions/.github/actions/install-mdtablefix@a108423efa7fb83565089449f2647d34286a48a4
+        uses: leynos/shared-actions/.github/actions/install-mdtablefix@46fdc6895e463f3b4eb6f015cdb983ba4b4e705f
         with:
           version: "0.6.1"
 
@@ -70,14 +70,14 @@ jobs:
         with:
           python-version: '3.x'
       - name: Install Whitaker
-        uses: leynos/shared-actions/.github/actions/install-whitaker@a108423efa7fb83565089449f2647d34286a48a4
+        uses: leynos/shared-actions/.github/actions/install-whitaker@46fdc6895e463f3b4eb6f015cdb983ba4b4e705f
         with:
           cranelift: true
       - name: Audit dependencies
         if: github.actor != 'dependabot[bot]'
         run: make audit
       - name: Install the YAML lint tools
-        uses: leynos/shared-actions/.github/actions/install-yaml-lint@a108423efa7fb83565089449f2647d34286a48a4
+        uses: leynos/shared-actions/.github/actions/install-yaml-lint@46fdc6895e463f3b4eb6f015cdb983ba4b4e705f
       - name: Lint
         run: make lint
       - name: Workflow contract tests
@@ -89,7 +89,7 @@ jobs:
           echo "Coverage CFLAGS: -fuse-ld=lld"
           echo "Coverage LDFLAGS: -fuse-ld=lld"
       - name: Test and Measure Coverage
-        uses: leynos/shared-actions/.github/actions/generate-coverage@a108423efa7fb83565089449f2647d34286a48a4
+        uses: leynos/shared-actions/.github/actions/generate-coverage@46fdc6895e463f3b4eb6f015cdb983ba4b4e705f
         env:
           CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER: clang
           RUSTFLAGS: -C link-arg=-fuse-ld=lld
