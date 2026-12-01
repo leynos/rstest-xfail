@@ -260,7 +260,9 @@ Rules:
   failure; it never accepts a mode or message mismatch
   ([ADR 0003](adrs/adr-0003-strict-xpass-default-and-non-strict-policy.md)).
 - `mode` defaults to `"any"`.
-- `contains` matches the panic or error message after outcome observation.
+- `contains` matches the panic or error message after outcome observation. The
+  argument name is provisional until the message-matching name is decided; see
+  §14.
 - Unknown arguments are compile errors.
 - `#[xfail]` on a non-function item is a compile error.
 - `#[xfail]` on functions with unsupported signatures is a compile error with
@@ -463,6 +465,7 @@ no longer deferred. The remaining decisions are:
 
 - Whether async support is enabled by default or feature-gated.
 - The exact BDD macro syntax.
+- The message-matching argument name. Section 7 uses `contains` provisionally.
 - Whether the facade crate re-exports all core types or only stable policy
   constructors.
 - Whether future versions should emit machine-readable output for external

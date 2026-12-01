@@ -267,6 +267,14 @@ identified that the same definition still listed the reason as a classification
 input; §4 now treats the reason as explanatory metadata, matching the abstract
 model above. None of these changes alters policy.
 
+CodeRabbit's hosted review of head `25dfd3e` requested two minor documentation
+consistency changes, both accepted. Design §7 now marks `contains` as
+provisional and §14 lists the message-matching name among the remaining
+decisions, matching the still-open question in the terms of reference. The
+command sequence below now includes `make test-workflow-contracts` before
+`git diff --check`, so following it runs the same gate set the milestones
+require. Neither change alters policy.
+
 ## Context and orientation
 
 `docs/contents.md` indexes the project. `docs/repository-layout.md` describes
@@ -506,6 +514,7 @@ make lint 2>&1 | tee /tmp/lint-rstest-xfail-1-1-2-${phase}.out
 make test 2>&1 | tee /tmp/test-rstest-xfail-1-1-2-${phase}.out
 make markdownlint 2>&1 | tee /tmp/markdownlint-rstest-xfail-1-1-2-${phase}.out
 make nixie 2>&1 | tee /tmp/nixie-rstest-xfail-1-1-2-${phase}.out
+make test-workflow-contracts 2>&1 | tee /tmp/test-workflow-contracts-rstest-xfail-1-1-2-${phase}.out
 git diff --check
 ```
 
@@ -642,3 +651,8 @@ unchanged.
 dependency and workflow bumps), so the branch was replayed once more onto
 `f4887d7` to validate the exact combined revision. The replay was clean and the
 gate suite was re-run under the new toolchain.
+
+2026-12-01: hosted CodeRabbit review of `25dfd3e` requested two minor
+consistency changes, both applied: design §7 marks `contains` provisional and
+§14 records the message-matching name as deferred, and the documented command
+sequence now includes `make test-workflow-contracts`. Policy is unchanged.
