@@ -3,11 +3,18 @@ name = "rstest-xfail-core"
 description = "Outcome and policy types and runtime classification for rstest-xfail"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 readme.workspace = true
 keywords.workspace = true
 categories.workspace = true
+
+# What a fresh consumer of the published crate is checked with: see
+# "Consumer check" in docs/developers-guide.md.
+[package.metadata.df12.consumer]
+canary = "consumer/canary.rs"
+no-default-features = true
 
 [dependencies]
 

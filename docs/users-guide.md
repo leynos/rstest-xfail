@@ -3,6 +3,12 @@
 This guide explains how to use the generated rstest-xfail project after
 rendering it from the template.
 
+## Supported Rust version
+
+A project that depends on the `rstest-xfail` crates needs Rust 1.89 or newer, as
+`rust-version` in `Cargo.toml` declares. Building this repository itself uses
+the toolchain that `rust-toolchain.toml` pins.
+
 ## Generated Tooling
 
 Generated projects use Rust 2024, a pinned nightly toolchain, strict lint

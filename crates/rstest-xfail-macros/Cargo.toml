@@ -3,6 +3,7 @@ name = "rstest-xfail-macros"
 description = "Procedural macro implementation of the #[xfail] attribute for rstest-xfail"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 readme.workspace = true
@@ -11,6 +12,12 @@ categories.workspace = true
 
 [lib]
 proc-macro = true
+
+# What a fresh consumer of the published crate is checked with: see
+# "Consumer check" in docs/developers-guide.md.
+[package.metadata.df12.consumer]
+canary = "consumer/canary.rs"
+no-default-features = true
 
 [dependencies]
 

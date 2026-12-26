@@ -13,6 +13,7 @@ debug = 0
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.89"
 license = "ISC"
 # `homepage` is deliberately absent: it would duplicate `repository`, which
 # Cargo warns about (`package.homepage` is redundant with `package.repository`).
